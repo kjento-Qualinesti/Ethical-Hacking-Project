@@ -1,0 +1,45 @@
+# ==========================================================================
+# Phishing-labo: geisoleerde Docker-omgeving (Ethical Hacking, AP Hogeschool)
+# --------------------------------------------------------------------------
+# Isolatie-garanties:
+#  - Alle poorten binden op 127.0.0.1 -> enkel bereikbaar vanaf deze machine,
+#    niet vanaf het LAN.
+#  - Mailpit is een MAIL-SINK: het aanvaardt SMTP maar stuurt NOOIT door naar
+#    buiten. Phishingmail kan het lab dus fysiek niet verlaten.
+#  - De enige keer dat internet nodig is, is het eenmalig ophalen van de images.
+#    Daarna kan de machine/VM offline draaien.
+# ==========================================================================
+
+services:
+  # --- GoPhish: phishing-framework (admin-UI + phishing/landingsserver) -----
+  gophish:
+    image: gophish/gophish:latest
+    container_name: phishlab-gophish
+    restart: unless-stopped
+    volumes:
+      # Eigen config die admin + phish op HTTP zet 
+      - ./gophish/config.json:/opt/gophish/config.json:ro
+    ports:
+      - "127.0.0.1:3333:3333"   # Admin-UI      -> https-uit, http aan: http://127.0.0.1:3333
+      - "127.0.0.1:8080:80"     # Landingspagina -> http://127.0.0.1:8080
+    networks:
+      - phishlab
+    depends_on:
+      - mailpit
+
+  # --- Mailpit: vangt ALLE uitgaande mail ----
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: phishlab-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"   # Web-UI
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"       # accepteer elke login
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"   # geen TLS nodig 
+    networks:
+      - phishlab
+
+networks:
+  phishlab:
+    driver: bridge

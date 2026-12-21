@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  Awareness-/landingspagina NA het invullen (de "aha"-pagina).
+  Stel deze in als GoPhish "Redirect URL" (of host hem los), zodat elk
+  testaccount dat gegevens invulde meteen leert dat het een simulatie was.
+  Leerzaam, niet bestraffend (zie theoriedocument sectie 9).
+-->
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dit was een phishing-simulatie</title>
+  <style>
+    body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+           background:#0b1324; color:#eaf0fb; }
+    .wrap { max-width:620px; margin:0 auto; padding:56px 20px; }
+    .badge { display:inline-block; background:#ffd400; color:#000; font-weight:800;
+             padding:6px 12px; border-radius:999px; font-size:13px; letter-spacing:.3px; }
+    h1 { font-size:28px; margin:18px 0 8px; }
+    p { line-height:1.6; color:#c3cfe6; }
+    .box { background:#14203a; border:1px solid #243458; border-radius:12px;
+           padding:20px 22px; margin:22px 0; }
+    ul { line-height:1.8; color:#dfe7f6; }
+    .ok { color:#5fe0a0; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">OPLEIDINGSLABO AP HOGESCHOOL</span>
+    <h1>Dit was een phishing-simulatie 🎣</h1>
+    <p>Je bent zonet door een <strong>nagebootste</strong> inlogpagina geleid in een
+       beveiligingsoefening. Er is niets echt gebeurd en er zijn geen echte gegevens
+       verwerkt, "NovaBank" bestaat niet.</p>
+
+    <div class="box">
+      <p class="ok">Waar kon je dit aan herkennen?</p>
+      <ul>
+        <li>Een onverwachte vraag om <strong>opnieuw in te loggen</strong> of gegevens te "bevestigen".</li>
+        <li><strong>Urgentie</strong> en dreigtaal ("je account wordt geblokkeerd").</li>
+        <li>Een link die niet naar het echte, verwachte domein wijst.</li>
+        <li>Een pagina die om je <strong>wachtwoord</strong> vraagt buiten de normale flow.</li>
+      </ul>
+    </div>
+
+    <p><strong>Wat te doen bij een echte verdachte mail?</strong> Klik niet, vul niets in,
+       en <strong>meld</strong> ze via de meldknop of bij je IT-/securityteam. Eén melding
+       helpt de hele organisatie beschermen.</p>
+
+    <p style="color:#8595ad;font-size:13px;margin-top:28px">
+      Deze oefening kadert in het vak Ethical Hacking. Resultaten worden geaggregeerd
+      gebruikt om bewustzijn te verhogen, niet om individuen te viseren.</p>
+  </div>
+</body>
+</html>

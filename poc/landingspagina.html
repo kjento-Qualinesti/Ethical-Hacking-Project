@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  PoC-landingspagina: Ethical Hacking labo (AP Hogeschool)
+  Fictief merk "NovaBank". ZICHTBARE simulatie-banner: dit is lesmateriaal,
+  geen kloon van een bestaande dienst en niet bedoeld om echte gebruikers te
+  misleiden. Alleen te gebruiken binnen het geisoleerde GoPhish-lab tegen
+  fictieve testaccounts.
+
+  GoPhish-variabelen:
+   - {{.URL}}  -> GoPhish vervangt dit door de capture-URL van de campagne.
+   - Formuliervelden met name="username"/"password" worden door GoPhish
+     opgevangen wanneer "Capture Submitted Data" aanstaat.
+-->
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaBank: Inloggen (SIMULATIE)</title>
+  <style>
+    :root { --nb: #0b5; --nb-dark: #084; --ink: #13203a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+           background: #eef2f7; color: var(--ink); }
+
+    /* ---- Permanente, niet te missen simulatie-banner ---- */
+    .sim-banner {
+      background: repeating-linear-gradient(45deg,#ffd400,#ffd400 14px,#1a1a1a 14px,#1a1a1a 28px);
+      color: #000; text-align: center; padding: 0; font-weight: 700;
+    }
+    .sim-banner span {
+      display: block; background: #fff8cc; margin: 0 auto; padding: 8px 12px;
+      border-bottom: 2px solid #000; letter-spacing: .3px; font-size: 14px;
+    }
+
+    .wrap { max-width: 400px; margin: 48px auto; padding: 0 16px; }
+    .brand { text-align: center; margin-bottom: 20px; }
+    .brand .logo {
+      display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800;
+    }
+    .brand .dot { width: 26px; height: 26px; border-radius: 50%;
+                  background: var(--nb); display: inline-block; }
+    .card { background: #fff; border-radius: 12px; padding: 28px 24px;
+            box-shadow: 0 6px 24px rgba(19,32,58,.08); }
+    .card h1 { font-size: 20px; margin: 0 0 4px; }
+    .card p.sub { margin: 0 0 20px; color: #5a6b85; font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+    input[type=text], input[type=password] {
+      width: 100%; padding: 11px 12px; border: 1px solid #c7d2e0; border-radius: 8px;
+      font-size: 15px; }
+    input:focus { outline: 2px solid var(--nb); border-color: var(--nb); }
+    .btn { width: 100%; margin-top: 20px; padding: 12px; border: 0; border-radius: 8px;
+           background: var(--nb-dark); color: #fff; font-size: 15px; font-weight: 700;
+           cursor: pointer; }
+    .btn:hover { background: var(--nb); }
+    .foot { text-align: center; margin-top: 18px; font-size: 12px; color: #8595ad; }
+    .sim-note { margin-top: 10px; font-size: 12px; color: #a00; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- Permanente simulatie-waarschuwing, boven- en onderaan -->
+  <div class="sim-banner"><span>⚠ SIMULATIE · OPLEIDINGSLABO AP HOGESCHOOL · GEEN ECHTE LOGIN · VOER HIER NOOIT ECHTE GEGEVENS IN</span></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><span class="dot"></span> NovaBank <small style="font-size:12px;color:#8595ad">(fictief)</small></div>
+    </div>
+
+    <div class="card">
+      <h1>Even opnieuw aanmelden</h1>
+      <p class="sub">Om veiligheidsredenen vragen we je om je gegevens te bevestigen.</p>
+
+      <!-- action leeg: GoPhish vangt de post op en stuurt door naar de Redirect URL -->
+      <form action="{{.URL}}" method="post">
+        <label for="username">Gebruikersnaam of rekeningnummer</label>
+        <input type="text" id="username" name="username" autocomplete="off" required>
+
+        <label for="password">Wachtwoord</label>
+        <input type="password" id="password" name="password" autocomplete="off" required>
+
+        <button class="btn" type="submit">Aanmelden</button>
+      </form>
+
+      <p class="sim-note">Dit is een nagebootste pagina voor een beveiligingsoefening.</p>
+      <div class="foot">NovaBank is een verzonnen merk voor educatieve doeleinden.</div>
+    </div>
+  </div>
+
+  <div class="sim-banner"><span>⚠ SIMULATIE: als je dit normaal had ingevuld, waren je gegevens nu buitgemaakt</span></div>
+</body>
+</html>
